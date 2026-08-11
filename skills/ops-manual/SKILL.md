@@ -16,7 +16,7 @@ description: "Use this skill when writing system operation manuals, user guides,
 | 依赖 | 用途 | 安装/验证 |
 |------|------|----------|
 | agent-browser | **自动截图**（必需，推荐有实际系统访问时使用） | `npm i -g agent-browser && agent-browser install`；`agent-browser doctor` 验证 |
-| claude-vision（vision.js） | 截图识图校验（当前模型不支持多模态时必需） | 安装 claude-vision skill 后 `node <vision.js> <图片> "描述"` 验证 |
+| claude-vision（vision.js） | 截图识图校验（**按模型能力判断**：模型支持多模态则不需要，直接用模型自身识图；不支持才必需） | 安装 claude-vision skill 后 `node <vision.js> <图片> "描述"` 验证 |
 | docx / pdf skill | 交付物需要 .docx/.pdf 时 | 按对应 skill 安装依赖 |
 
 **首次使用向用户提示**：

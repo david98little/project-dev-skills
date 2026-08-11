@@ -29,7 +29,9 @@ description: 从飞书缺陷表按项目+状态筛选缺陷，结合应用导航
 
 1. `lark-cli`：必需。缺失时引导 `npm i -g lark-cli`，并确认授权（`lark-cli auth status`；未授权走设备码登录）。
 2. `agent-browser`：必需。缺失时引导 `npm i -g agent-browser && agent-browser install`，运行 `agent-browser doctor` 确认可用。
-3. `claude-vision`（vision.js）：必需（当前模型不支持多模态时）。截图/参考图识图一律用它；若后续模型支持多模态，优先用模型自身能力。
+3. `claude-vision`（vision.js）：**按当前模型能力决定**。先判断当前模型是否支持多模态（能否直接查看/理解图片）：
+   - 模型支持多模态 → 不需要 claude-vision，截图/参考图直接用模型自身识图
+   - 模型不支持多模态 → claude-vision 为必需，缺失时引导用户安装并说明用途（截图/参考图识图）
 
 > Windows 执行 CLI 一律用 `.cmd` 包装（`lark-cli.cmd` / `agent-browser.cmd`），详见 [gotchas.md](references/gotchas.md)。
 
@@ -62,7 +64,7 @@ description: 从飞书缺陷表按项目+状态筛选缺陷，结合应用导航
 1. **解析需求入口**：用户给的链接可能是 docx/wiki，也可能是多维表格记录分享链接（`/record/`、`/base/`）。非 docx 链接先 `lark-cli base +url-resolve --url <链接>` 拿到 base_token/table_id/record_id，再用 `+record-get` 读记录，从记录里的"需求文档/待办事项"字段级联抓取真正的需求文档。
 2. **读参考文档（可选）**：若项目已提供 `references/nav-baseline.md`（应用导航基准）和 `references/role-permission-matrix.md`（用户角色权限矩阵），先读以确定模块入口、导航路径、各角色预期权限；未提供则跳过，按实际系统定位入口。**发现系统实际行为与文档冲突 → 报告单列"文档冲突"章节**。
 3. **准备账号**：管理员登录；优先**复用既有测试账号**（按角色/区县从用户管理列表找），需要新角色时再新建（部门/角色按权限矩阵），初始密码见 [config.md](references/config.md)；用 `scripts/login.py` 快速验证账号。新建用户接口失败时降级为"编辑既有账号补角色"（见 [gotchas.md](references/gotchas.md)）。
-4. **识图**：缺陷截图、PRD 插图、界面截图用 vision.js 描述辅助理解；小元素漏报时先裁剪放大再复核。
+4. **识图**：先判断当前模型是否支持多模态——支持则直接用模型自身识图；不支持才用 vision.js 描述辅助理解。小元素漏报时先裁剪放大再复核。
 
 ## 模式 A：缺陷驱动验证
 
