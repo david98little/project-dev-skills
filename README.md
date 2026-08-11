@@ -1,0 +1,61 @@
+# Project Dev Skills（项目开发管理 Skills 集合）
+
+面向政务/企业项目开发管理场景的 AI Skills 集合，统一管理、统一配置、持续迭代。每个 Skill 独立成目录，可直接复制安装到本机 Agent 的 skills 目录。
+
+> ⚠️ 本仓库为**脱敏公共版**：禁止提交任何真实 token、密码、内网地址、项目名、人名等敏感信息。各 Skill 的项目配置一律走本地 `references/config.md`（不入库）。
+
+## 包含的 Skills
+
+| Skill | 说明 | 状态 |
+|-------|------|------|
+| [defect-verification](skills/defect-verification/) | 缺陷验证 / PRD 驱动测试：飞书缺陷表拉取逐条验证，或按 PRD 写用例自动执行，发现缺陷写回飞书表（含截图、处理人）并输出报告 | ✅ 已发布 |
+| …（规划中） | 文档编写、飞书同步、会议纪要、操作手册等 | ⏳ 迭代补充 |
+
+## 目录结构
+
+```text
+project-dev-skills/
+├── README.md
+└── skills/
+    └── <skill-name>/
+        ├── SKILL.md                  # 技能主流程
+        ├── README.md                 # 该技能的使用说明
+        ├── references/
+        │   ├── config.example.md     # 配置模板（复制为 config.md 后填写）
+        │   └── ...
+        ├── assets/
+        └── scripts/
+```
+
+## 安装（使用者）
+
+把需要的 Skill 复制到本机 Agent 的 skills 目录：
+
+```bash
+git clone https://github.com/<owner>/project-dev-skills.git
+cp -r project-dev-skills/skills/defect-verification ~/.agents/skills/defect-verification
+# Codex 等其他 Agent 按各自 skills 目录对应调整
+```
+
+## 配置（每个 Skill 独立）
+
+每个 Skill 的 `references/config.example.md` 是配置模板，复制为同目录 `config.md` 后填写自己的项目配置（缺陷表、环境、账号、字段映射等）。`config.md` 及项目专属文档（如导航基准、权限矩阵）均被 `.gitignore` 排除，**不会随 `git pull` 覆盖**。
+
+## 迭代更新
+
+```bash
+git pull
+# 对照各 Skill 的 config.example.md 检查新增配置项，合并进本地 config.md
+```
+
+新增/更新 Skill：把脱敏后的 Skill 目录放到 `skills/<skill-name>/` 并提交即可。
+
+## 安全规范
+
+- 提交前必须脱敏：扫描 token、密码、内网域名、账号、人名、项目名
+- `config.md` / 导航基准 / 权限矩阵等含真实信息的文件一律本地保留，不提交
+- 截图、日志等运行产物不要入库
+
+## 许可证
+
+各 Skill 目录内自带 LICENSE（MIT）。

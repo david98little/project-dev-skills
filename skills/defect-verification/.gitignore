@@ -1,0 +1,10 @@
+# 本地/项目专属配置，不入库
+references/config.md
+references/nav-baseline.md
+references/role-permission-matrix.md
+
+# 运行产物
+defect_imgs/
+*.png
+*.json
+__pycache__/
