@@ -10,7 +10,9 @@
 |-------|------|------|
 | [defect-verification](skills/defect-verification/) | 缺陷验证 / PRD 驱动测试：飞书缺陷表拉取逐条验证，或按 PRD 写用例自动执行，发现缺陷写回飞书表（含截图、处理人）并输出报告 | ✅ 已发布 |
 | [ops-manual](skills/ops-manual/) | 操作手册/用户指南/培训手册写作：7 段式结构 + 自动截图（agent-browser）+ 识图校验 + 占位符降级 | ✅ 已发布 |
-| …（规划中） | 文档编写、飞书同步、会议纪要等 | ⏳ 迭代补充 |
+| [feishu-doc-sync](skills/feishu-doc-sync/) | 知识库 Markdown → 飞书云文档同步：wiki-link 解析、图片/白板处理、版本追踪、增量更新 | ✅ 已发布 |
+| [feishu-todo-create](skills/feishu-todo-create/) | 飞书待办快捷创建 + 反馈文档（.doc/.docx）解析写入缺陷表（含截图上传、逐条校验） | ✅ 已发布 |
+| …（规划中） | 会议纪要、文档编写等 | ⏳ 迭代补充 |
 
 ## 目录结构
 
