@@ -1,0 +1,6 @@
+# 本地/项目专属配置，不入库
+references/config.md
+
+# 运行产物
+*.log
+__pycache__/

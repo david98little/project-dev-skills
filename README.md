@@ -12,6 +12,7 @@
 | [ops-manual](skills/ops-manual/) | 操作手册/用户指南/培训手册写作：7 段式结构 + 自动截图（agent-browser）+ 识图校验 + 占位符降级 | ✅ 已发布 |
 | [feishu-doc-sync](skills/feishu-doc-sync/) | 知识库 Markdown → 飞书云文档同步：wiki-link 解析、图片/白板处理、版本追踪、增量更新 | ✅ 已发布 |
 | [feishu-todo-create](skills/feishu-todo-create/) | 飞书待办快捷创建 + 反馈文档（.doc/.docx）解析写入缺陷表（含截图上传、逐条校验） | ✅ 已发布 |
+| [dev-plan-review](skills/dev-plan-review/) | 开发/建设/技术方案审查：七维审查 + 评分 + 问题清单，覆盖 ToG/ToB/ToC，多省市政务指南 + 动态检索，支持局部/全文两档 | ✅ 已发布 |
 | …（规划中） | 会议纪要、文档编写等 | ⏳ 迭代补充 |
 
 ## 目录结构

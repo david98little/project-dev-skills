@@ -1,0 +1,4 @@
+interface:
+  display_name: "开发方案审查"
+  short_description: "多省市开发/建设方案七维审查与评分，支持局部与全文两档审查"
+  default_prompt: "使用 $dev-plan-review 审查这份开发方案并输出评分与问题清单"
